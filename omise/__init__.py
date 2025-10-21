@@ -1083,18 +1083,6 @@ class LazyCollection(object):
 
         return [_as_object(item) for item in data]
 
-    def _next_batch(self, **kwargs):
-        if self._exhausted:
-            raise StopIteration
-
-        obj = self._fetch_objects(limit=kwargs['limit'], offset=kwargs['offset'])
-        data = obj['data']
-
-        if len(data) > 0:
-            self._update_listing(data)
-        else:
-            raise StopIteration
-
     def _update_listing(self, data):
         self.listing.extend(data)
 
