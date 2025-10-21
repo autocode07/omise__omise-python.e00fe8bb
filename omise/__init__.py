@@ -873,9 +873,7 @@ class Collection(Base):
         if object_id is None:
             return list(self)
         else:
-            for obj in self._attributes['data']:
-                if obj['id'] == object_id:
-                    return _as_object(obj)
+            pass
 
 
 class Customer(_MainResource, Base):
