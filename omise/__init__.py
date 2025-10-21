@@ -1047,7 +1047,7 @@ class Customer(_MainResource, Base):
         return schedules
 
 
-class LazyCollection(object):
+class LazyCollection():
     """Proxy class representing a lazy collection of items."""
     def __init__(self, collection_path):
         self.collection_path = collection_path
