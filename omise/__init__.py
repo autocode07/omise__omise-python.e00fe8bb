@@ -141,13 +141,6 @@ class Base(object):
     def __getattr__(self, key):
         if key[0] == '_':
             raise AttributeError(key)
-        try:
-            value = self._attributes[key]
-            if isinstance(value, dict):
-                return _as_object(value)
-            return value
-        except KeyError as e:
-            raise AttributeError(*e.args)
 
     def __repr__(self):
         id_ = self._attributes.get('id')
