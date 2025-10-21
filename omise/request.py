@@ -141,16 +141,6 @@ class Request(object):
             payload = {}
         return json.dumps(payload, sort_keys=True)
 
-    def _build_headers(self, headers):
-        if headers is None:
-            headers = {}
-        headers['Accept'] = 'application/json'
-        headers['Content-Type'] = 'application/json'
-        if self.api_version is not None:
-            headers['Omise-Version'] = self.api_version
-        headers['User-Agent'] = 'OmisePython/%s' % version.__VERSION__
-        return headers
-
     def _build_file_header(self, headers):
         if headers is None:
             headers = {}
