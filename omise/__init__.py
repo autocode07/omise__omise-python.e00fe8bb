@@ -1213,18 +1213,14 @@ class Dispute(_MainResource, Base):
             >>> dspt.update(message='Proofs and other information')
             <Dispute id='dspt_test_4zgf15h89w8t775kcm8' at 0x7fd06cd56210>
 
-        :param \*\*kwargs: arguments to update a dispute.
+        :param \\*\\*kwargs: arguments to update a dispute.
         :rtype: Recipient
 
         .. _update a dispute:
         ..     https://docs.omise.co/api/recipients/#disputes-update
         """
-        changed = copy.deepcopy(self.changes)
-        changed.update(kwargs)
-        return self._reload_data(
-            self._request('patch',
-                          self._instance_path(self._attributes['id']),
-                          changed))
+        self._update(**kwargs)
+        return self
 
     def accept(self):
         """Accept the dispute.
