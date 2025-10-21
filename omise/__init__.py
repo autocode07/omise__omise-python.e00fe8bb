@@ -1521,9 +1521,9 @@ class Link(_MainResource, Base):
 
         :rtype: Link
         """
-        return self._reload_data(
-            self._request('delete',
-                          self._instance_path(self.id)))
+        self._request('delete', self._instance_url())
+        self.destroyed = True
+        return self
 
     @property
     def destroyed(self):
