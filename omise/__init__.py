@@ -142,7 +142,6 @@ class Base(object):
         if key[0] == '_':
             raise AttributeError(key)
         try:
-            value = self._attributes[key]
             if isinstance(value, dict):
                 return _as_object(value)
             return value
