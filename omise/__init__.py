@@ -1813,7 +1813,8 @@ class Search(_MainResource, Base):
     """
 
     def __len__(self):
-        return len(self._attributes['data'])
+        """TODO: Implement this function"""
+        pass
 
     def __iter__(self):
         for obj in self._attributes['data']:
