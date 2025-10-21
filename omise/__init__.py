@@ -861,6 +861,12 @@ class Collection(Base):
         return _as_object(self._attributes['data'][item])
 
     def retrieve(self, object_id=None):
+        if object_id is None:
+            return list(self)
+        else:
+            for obj in self._attributes['data']:
+                if obj['id'] == object_id:
+                    return _as_object(obj)
         """Retrieve the specific :param:`object_id` from the list of objects.
 
         If no :param:`object_id` is given, a list of all objects will be
@@ -870,12 +876,6 @@ class Collection(Base):
         :type object_id: str
         :rtype: T <= Base
         """
-        if object_id is None:
-            return list(self)
-        else:
-            for obj in self._attributes['data']:
-                if obj['id'] == object_id:
-                    return _as_object(obj)
 
 
 class Customer(_MainResource, Base):
