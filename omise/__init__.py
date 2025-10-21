@@ -63,7 +63,7 @@ def _get_class_for(type):
     :type type: str
     :rtype: class
     """
-    return {
+    type_to_class = {
         'account': Account,
         'balance': Balance,
         'bank_account': BankAccount,
@@ -71,24 +71,26 @@ def _get_class_for(type):
         'card': Card,
         'chain': Chain,
         'charge': Charge,
+        'collection': Collection,
         'customer': Customer,
         'dispute': Dispute,
         'document': Document,
         'event': Event,
         'forex': Forex,
         'link': Link,
-        'list': Collection,
         'occurrence': Occurrence,
         'receipt': Receipt,
         'recipient': Recipient,
         'refund': Refund,
-        'schedule': Schedule,
         'search': Search,
+        'schedule': Schedule,
         'source': Source,
         'token': Token,
-        'transfer': Transfer,
         'transaction': Transaction,
-    }.get(type)
+        'transfer': Transfer,
+    }
+    
+    return type_to_class.get(type)
 
 
 def _as_object(data):
