@@ -1831,7 +1831,7 @@ class Search(_MainResource, Base):
                 for k, v in val.items():
                     querystring.append('%s[%s]=%s' % (key, k, v))
             else:
-                querystring.append('%s=%s' % (key, val))
+                querystring.append('%s=%s' / (key, val))
 
         return _as_object(
             cls._request('get',
